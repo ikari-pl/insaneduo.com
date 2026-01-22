@@ -446,10 +446,18 @@
         @media (max-width: 768px) {
             .hero {
                 grid-template-columns: 1fr;
+                display: flex;
+                flex-direction: column;
             }
 
-            .hero-ikari, .hero-froggy {
-                min-height: 60vh;
+            .hero-ikari {
+                min-height: 50vh;
+                order: 1;
+            }
+
+            .hero-froggy {
+                min-height: 50vh;
+                order: 3;
             }
 
             .center-banner {
@@ -457,12 +465,25 @@
                 left: auto;
                 top: auto;
                 transform: none;
-                margin: -40px 20px 40px;
+                order: 2;
+                margin: -30px 20px -30px;
                 border-radius: 16px;
+                z-index: 10;
             }
 
             .center-banner h1 {
                 font-size: 1.1em;
+            }
+
+            .scroll-hint {
+                order: 4;
+                position: relative;
+                bottom: auto;
+                margin: 20px 0;
+            }
+
+            .hero::after {
+                display: none;
             }
 
             .projects h2, .blog h2 {
