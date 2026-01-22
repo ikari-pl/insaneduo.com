@@ -200,6 +200,7 @@
                 10px 0 40px rgba(20,184,166,0.3),
                 0 20px 60px rgba(0,0,0,0.3);
             border: 1px solid rgba(255,255,255,0.2);
+            overflow: visible;
         }
 
         .center-banner h1 {
@@ -214,6 +215,111 @@
             font-size: 1.1em;
             color: rgba(255,255,255,0.85);
             font-style: italic;
+        }
+
+        /* ========== ELECTRICITY EFFECT ========== */
+        .electricity-container {
+            position: absolute;
+            inset: -20px;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .electricity-container svg {
+            position: absolute;
+            inset: 20px;
+            width: calc(100% - 40px);
+            height: calc(100% - 40px);
+            overflow: visible;
+        }
+
+        /* Traveling lightning bolts that run around the frame */
+        .runner {
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 80 800;
+        }
+
+        /* White - main bolt, fast */
+        .runner-1 {
+            stroke: #fff;
+            stroke-width: 3;
+            filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 15px #00ffff) drop-shadow(0 0 25px #00ffff);
+            animation: run-around 0.9s linear infinite, flicker1 0.13s steps(2) infinite;
+        }
+
+        /* Cyan - reverse, different speed */
+        .runner-2 {
+            stroke: #00ffff;
+            filter: drop-shadow(0 0 5px #00ffff) drop-shadow(0 0 18px #00ffff);
+            stroke-dasharray: 100 800;
+            animation: run-around 1.15s linear infinite reverse, flicker2 0.17s steps(2) infinite;
+            animation-delay: 0.33s, 0.05s;
+        }
+
+        /* Teal - fastest */
+        .runner-3 {
+            stroke: #14b8a6;
+            stroke-width: 3;
+            filter: drop-shadow(0 0 5px #14b8a6) drop-shadow(0 0 20px #14b8a6);
+            stroke-dasharray: 60 800;
+            animation: run-around 0.7s linear infinite, flicker3 0.09s steps(2) infinite;
+            animation-delay: 0.67s, 0s;
+        }
+
+        /* Lime - reverse, medium */
+        .runner-4 {
+            stroke: #84cc16;
+            filter: drop-shadow(0 0 5px #84cc16) drop-shadow(0 0 15px #84cc16);
+            stroke-dasharray: 90 800;
+            animation: run-around 1.05s linear infinite reverse, flicker4 0.21s steps(2) infinite;
+            animation-delay: 0.17s, 0.03s;
+        }
+
+        /* Yellow - fast accent */
+        .runner-5 {
+            stroke: #facc15;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 4px #facc15) drop-shadow(0 0 12px #facc15);
+            stroke-dasharray: 50 800;
+            animation: run-around 0.8s linear infinite, flicker5 0.11s steps(2) infinite;
+            animation-delay: 0.5s, 0.07s;
+        }
+
+        @keyframes run-around {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -880; }
+        }
+
+        /* Different flicker patterns for randomness */
+        @keyframes flicker1 {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        @keyframes flicker2 {
+            0%, 40% { opacity: 1; }
+            50%, 70% { opacity: 0.2; }
+            80%, 100% { opacity: 0.9; }
+        }
+        @keyframes flicker3 {
+            0%, 30% { opacity: 0.9; }
+            40% { opacity: 0.2; }
+            60%, 100% { opacity: 1; }
+        }
+        @keyframes flicker4 {
+            0%, 20% { opacity: 1; }
+            35% { opacity: 0.4; }
+            50%, 80% { opacity: 1; }
+            90% { opacity: 0.3; }
+        }
+        @keyframes flicker5 {
+            0% { opacity: 0.8; }
+            25% { opacity: 1; }
+            50% { opacity: 0.2; }
+            75% { opacity: 0.9; }
+            100% { opacity: 0.5; }
         }
 
         /* ========== SCROLL HINT ========== */
@@ -519,6 +625,22 @@
 
         <!-- Center banner -->
         <div class="center-banner">
+            <!-- Electricity effect - SVG lightning runners -->
+            <div class="electricity-container">
+                <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                    <!-- 5 distinct lightning paths - tight to border, frequent zigs -->
+                    <!-- Path 1: Rapid irregular crackle -->
+                    <path class="runner runner-1" d="M5,2 L12,0 L18,4 L24,-1 L30,5 L38,1 L44,-2 L52,4 L58,0 L65,5 L72,-1 L78,3 L85,0 L92,5 L98,-1 L105,4 L112,0 L118,5 L125,-1 L132,4 L140,0 L148,5 L155,-2 L162,4 L170,1 L178,5 L185,-1 L192,4 L200,0 L208,5 L215,-1 L222,4 L230,1 L238,5 L245,-2 L252,4 L260,0 L268,5 L275,-1 L282,4 L290,2 L298,6 L300,15 L296,22 L302,28 L297,35 L301,42 L296,48 L302,55 L297,62 L301,68 L296,75 L302,82 L297,88 L298,94 L290,98 L282,96 L275,101 L268,95 L260,100 L252,96 L245,102 L238,95 L230,99 L222,96 L215,101 L208,95 L200,100 L192,96 L185,101 L178,95 L170,99 L162,96 L155,102 L148,95 L140,100 L132,96 L125,101 L118,95 L112,100 L105,96 L98,101 L92,95 L85,100 L78,97 L72,101 L65,95 L58,100 L52,96 L44,102 L38,99 L30,95 L24,101 L18,96 L12,100 L5,98 L2,94 L-2,88 L4,82 L-1,75 L3,68 L-2,62 L4,55 L-1,48 L3,42 L-2,35 L4,28 L-1,22 L3,15 L0,8 L5,2"/>
+                    <!-- Path 2: Staggered sharp zaps -->
+                    <path class="runner runner-2" d="M8,2 L18,-1 L25,5 L35,0 L42,6 L52,-1 L62,5 L70,1 L80,6 L88,-1 L98,4 L108,0 L115,6 L125,-1 L135,5 L145,1 L152,6 L162,-1 L172,5 L180,0 L190,6 L198,-1 L208,4 L218,1 L228,6 L238,-1 L248,5 L258,0 L268,6 L278,1 L288,5 L298,8 L302,18 L296,25 L303,35 L297,42 L302,52 L296,60 L303,70 L297,78 L302,88 L296,94 L288,98 L278,95 L268,100 L258,94 L248,100 L238,95 L228,101 L218,94 L208,99 L198,95 L190,101 L180,94 L172,100 L162,95 L152,101 L145,94 L135,100 L125,95 L115,101 L108,94 L98,100 L88,95 L80,101 L70,94 L62,99 L52,95 L42,101 L35,94 L25,100 L18,95 L8,98 L2,92 L-3,82 L5,72 L-2,62 L4,52 L-3,42 L5,32 L-2,22 L4,12 L2,6 L8,2"/>
+                    <!-- Path 3: Dense micro-jolts -->
+                    <path class="runner runner-3" d="M3,2 L8,0 L13,4 L18,-1 L23,3 L28,0 L33,5 L38,-1 L43,4 L48,0 L53,5 L58,-1 L63,4 L68,1 L73,5 L78,-1 L83,4 L88,0 L93,5 L98,-1 L103,4 L108,1 L113,5 L118,-1 L123,4 L128,0 L133,5 L138,-1 L143,4 L148,1 L153,5 L158,-2 L163,4 L168,0 L173,5 L178,-1 L183,4 L188,1 L193,5 L198,-1 L203,4 L208,0 L213,5 L218,-1 L223,4 L228,1 L233,5 L238,-1 L243,4 L248,0 L253,5 L258,-1 L263,4 L268,1 L273,5 L278,-1 L283,4 L288,0 L293,4 L298,7 L301,12 L297,18 L302,24 L297,30 L301,36 L296,42 L302,48 L297,54 L301,60 L296,66 L302,72 L297,78 L301,84 L296,90 L298,96 L293,98 L288,96 L283,100 L278,95 L273,99 L268,95 L263,100 L258,95 L253,99 L248,95 L243,100 L238,95 L233,99 L228,95 L223,100 L218,95 L213,99 L208,95 L203,100 L198,95 L193,99 L188,95 L183,100 L178,95 L173,99 L168,95 L163,100 L158,96 L153,99 L148,95 L143,100 L138,95 L133,99 L128,95 L123,100 L118,95 L113,99 L108,95 L103,100 L98,95 L93,99 L88,95 L83,100 L78,95 L73,99 L68,95 L63,100 L58,95 L53,99 L48,95 L43,100 L38,95 L33,99 L28,95 L23,100 L18,95 L13,100 L8,96 L3,98 L0,93 L4,87 L-1,81 L3,75 L-1,69 L4,63 L-1,57 L3,51 L-1,45 L4,39 L-1,33 L3,27 L-1,21 L4,15 L-1,9 L3,2"/>
+                    <!-- Path 4: Asymmetric varied jolts -->
+                    <path class="runner runner-4" d="M6,2 L15,-1 L22,5 L32,1 L40,-2 L50,5 L58,0 L68,6 L78,-1 L85,4 L95,0 L105,5 L112,-1 L122,4 L132,1 L140,6 L150,-2 L160,5 L168,0 L178,5 L188,-1 L195,4 L205,1 L215,6 L225,-1 L232,4 L242,0 L252,5 L262,-1 L272,5 L282,1 L292,4 L298,10 L302,20 L295,28 L301,38 L296,45 L302,55 L295,65 L301,75 L296,82 L300,92 L292,98 L282,95 L272,100 L262,95 L252,101 L242,94 L232,100 L225,95 L215,101 L205,94 L195,99 L188,95 L178,101 L168,94 L160,100 L150,96 L140,101 L132,94 L122,99 L112,95 L105,101 L95,94 L85,100 L78,95 L68,101 L58,94 L50,100 L40,96 L32,101 L22,95 L15,99 L6,98 L1,90 L5,80 L-2,70 L4,60 L-1,50 L5,40 L-2,30 L4,20 L0,10 L6,2"/>
+                    <!-- Path 5: Organic irregular crackle -->
+                    <path class="runner runner-5" d="M10,2 L20,0 L28,5 L38,-1 L48,4 L55,0 L65,6 L75,-1 L82,4 L92,1 L100,5 L110,-1 L120,4 L128,0 L138,5 L148,-2 L155,4 L165,1 L175,6 L182,-1 L192,4 L202,0 L210,5 L220,-1 L230,4 L238,1 L248,5 L258,-1 L265,4 L275,0 L285,5 L298,10 L302,22 L295,32 L301,42 L296,52 L302,62 L295,72 L301,82 L295,92 L285,98 L275,95 L265,100 L258,95 L248,101 L238,94 L230,100 L220,95 L210,101 L202,94 L192,99 L182,95 L175,101 L165,94 L155,100 L148,96 L138,101 L128,94 L120,100 L110,95 L100,101 L92,94 L82,99 L75,95 L65,101 L55,94 L48,100 L38,95 L28,101 L20,94 L10,98 L2,90 L6,78 L-1,68 L5,58 L-2,48 L4,38 L-1,28 L5,18 L0,8 L10,2"/>
+                </svg>
+            </div>
             <h1>INSANE DUO</h1>
             <p class="tagline">Two weirdos, one keyboard</p>
         </div>
