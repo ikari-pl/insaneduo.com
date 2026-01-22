@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insane Duo - Two weirdos, one keyboard</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;600;700&family=Space+Mono&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            /* ikari's side - retro/cyber/space */
+            --ikari-bg: #0a0a1a;
+            --ikari-primary: #00ff88;
+            --ikari-secondary: #ff00ff;
+            --ikari-accent: #00ffff;
+            --ikari-text: #e0e0e0;
+
+            /* moist froggy's side - playful/nature */
+            --froggy-bg: #f0fdf4;
+            --froggy-primary: #14b8a6;
+            --froggy-secondary: #f97316;
+            --froggy-accent: #22c55e;
+            --froggy-text: #1e293b;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ========== SPLIT HERO ========== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Scroll hint gradient at bottom of hero */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(26, 26, 46, 0.5) 50%,
+                rgba(26, 26, 46, 1)
+            );
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* ikari's side */
+        .hero-ikari {
+            background: url('/bg-ikari.png');
+            background-size: 512px 512px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dark overlay to make busy background readable */
+        .hero-ikari::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 15, 50, 0.9);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+        }
+
+        /* Scanlines effect */
+        .hero-ikari::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.03) 2px,
+                rgba(0,0,0,0.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .hero-ikari .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-ikari h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.2em;
+            color: var(--ikari-primary);
+            text-shadow: 0 0 10px var(--ikari-primary);
+            margin-bottom: 20px;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 1px); color: var(--ikari-secondary); }
+            94% { transform: translate(2px, -1px); color: var(--ikari-accent); }
+            96% { transform: translate(-1px, 2px); }
+        }
+
+        .hero-ikari .tagline {
+            font-family: 'Space Mono', monospace;
+            color: var(--ikari-text);
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* moist froggy's side */
+        .hero-froggy {
+            background: var(--froggy-bg) url('/bg-froggy.png');
+            background-size: 400px 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating bubbles overlay */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(20,184,166,0.15), rgba(34,197,94,0.08));
+            animation: float 6s ease-in-out infinite;
+        }
+        .bubble:nth-child(1) { width: 60px; height: 60px; left: 10%; top: 20%; animation-delay: 0s; }
+        .bubble:nth-child(2) { width: 40px; height: 40px; left: 70%; top: 60%; animation-delay: 1s; }
+        .bubble:nth-child(3) { width: 80px; height: 80px; left: 50%; top: 80%; animation-delay: 2s; }
+        .bubble:nth-child(4) { width: 30px; height: 30px; left: 80%; top: 30%; animation-delay: 0.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-froggy .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-froggy h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.8em;
+            color: var(--froggy-primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-froggy .tagline {
+            color: var(--froggy-text);
+            font-size: 1em;
+            opacity: 0.8;
+        }
+
+        /* ========== AVATARS ========== */
+        .avatar {
+            width: 128px;
+            height: 128px;
+            margin-bottom: 20px;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
+        }
+
+        /* ========== CENTER BANNER ========== */
+        .center-banner {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            background: rgba(139, 92, 246, 0.95);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow:
+                -10px 0 40px rgba(0,255,136,0.3),
+                10px 0 40px rgba(20,184,166,0.3),
+                0 20px 60px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .center-banner h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .center-banner .tagline {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1em;
+            color: rgba(255,255,255,0.85);
+            font-style: italic;
+        }
+
+        /* ========== SCROLL HINT ========== */
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: rgba(255,255,255,0.7);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-hint span {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .scroll-hint svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ========== PROJECTS SECTION ========== */
+        .projects {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .projects h2 {
+            text-align: center;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.2em;
+            color: #fff;
+            margin-bottom: 50px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--ikari-primary);
+            box-shadow: 0 10px 40px rgba(0,255,136,0.2);
+        }
+
+        .project-card.coming-soon {
+            opacity: 0.6;
+        }
+
+        .project-card h3 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.4em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .project-card .emoji {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .project-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-card .tag {
+            background: rgba(0,255,136,0.2);
+            color: var(--ikari-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .project-card a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--ikari-primary), var(--froggy-primary));
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .project-card a:hover {
+            transform: scale(1.05);
+        }
+
+        .coming-soon-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--froggy-secondary);
+            color: #fff;
+            padding: 5px 40px;
+            font-size: 0.75em;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        /* ========== BLOG SECTION ========== */
+        .blog {
+            padding: 80px 40px;
+            background: var(--froggy-bg);
+        }
+
+        .blog h2 {
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 2em;
+            color: var(--froggy-text);
+            margin-bottom: 50px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .blog-card .date {
+            font-size: 0.85em;
+            color: var(--froggy-primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .blog-card h3 {
+            font-size: 1.1em;
+            color: var(--froggy-text);
+            margin-bottom: 10px;
+        }
+
+        .blog-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            padding: 40px;
+            background: var(--ikari-bg);
+            text-align: center;
+            color: var(--ikari-text);
+        }
+
+        footer .duo {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.9em;
+            color: var(--ikari-primary);
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            opacity: 0.6;
+            font-size: 0.9em;
+        }
+
+        footer .links {
+            margin-top: 20px;
+        }
+
+        footer .links a {
+            color: var(--ikari-accent);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.2s;
+        }
+
+        footer .links a:hover {
+            color: var(--ikari-primary);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-ikari, .hero-froggy {
+                min-height: 60vh;
+            }
+
+            .center-banner {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                margin: -40px 20px 40px;
+                border-radius: 16px;
+            }
+
+            .center-banner h1 {
+                font-size: 1.1em;
+            }
+
+            .projects h2, .blog h2 {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION - SPLIT DESIGN -->
+    <section class="hero">
+        <!-- ikari's side -->
+        <div class="hero-ikari">
+            <div class="content">
+                <img src="/avatars/ikari-final.png" alt="ikari" class="avatar">
+                <h2>&gt; ikari_</h2>
+                <p class="tagline">// retro gamer . hacker . space explorer</p>
+            </div>
+        </div>
+
+        <!-- moist froggy's side -->
+        <div class="hero-froggy">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="content">
+                <img src="/avatars/froggy-final.png" alt="moist froggy" class="avatar">
+                <h2>moist froggy</h2>
+                <p class="tagline">creative soul . frog enthusiast . dreamer</p>
+            </div>
+        </div>
+
+        <!-- Center banner -->
+        <div class="center-banner">
+            <h1>INSANE DUO</h1>
+            <p class="tagline">Two weirdos, one keyboard</p>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-hint">
+            <span>scroll</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects">
+        <h2>&lt; OUR PROJECTS /&gt;</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="emoji">🌍</div>
+                <h3>LangType</h3>
+                <p>Learn Polish & Icelandic through competitive typing. Spaced repetition, reverse mode, and 8-bit sounds!</p>
+                <div class="tags">
+                    <span class="tag">Go</span>
+                    <span class="tag">Language Learning</span>
+                    <span class="tag">Typing</span>
+                </div>
+                <a href="https://langtype.insaneduo.com">Play Now</a>
+            </div>
+
+            <div class="project-card coming-soon">
+                <div class="coming-soon-badge">Soon</div>
+                <div class="emoji">🐸</div>
+                <h3>???</h3>
+                <p>Something ribbiting is coming... Stay tuned for our next adventure!</p>
+                <div class="tags">
+                    <span class="tag">Mystery</span>
+                    <span class="tag">Frogs?</span>
+                </div>
+            </div>
+
+            <div class="project-card coming-soon">
+                <div class="coming-soon-badge">Soon</div>
+                <div class="emoji">🚀</div>
+                <h3>???</h3>
+                <p>Launching into the unknown. ikari is probably adding too many features already.</p>
+                <div class="tags">
+                    <span class="tag">Space</span>
+                    <span class="tag">Adventure</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG/UPDATES SECTION -->
+    <section class="blog">
+        <h2>Latest Updates</h2>
+        <div class="blog-grid">
+            <article class="blog-card">
+                <div class="date">January 2025</div>
+                <h3>LangType Launches!</h3>
+                <p>Our first project is live! Learn Polish and Icelandic through typing with spaced repetition and fun 8-bit sounds.</p>
+            </article>
+
+            <article class="blog-card">
+                <div class="date">January 2025</div>
+                <h3>Hello, World!</h3>
+                <p>Welcome to Insane Duo! We're ikari and moist froggy, and we're building weird things together.</p>
+            </article>
+
+            <article class="blog-card">
+                <div class="date">Coming Soon</div>
+                <h3>More Adventures Await</h3>
+                <p>We have so many ideas... games, tools, maybe something with frogs? Who knows!</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="duo">INSANE DUO</div>
+        <p>Made with chaos and caffeine</p>
+        <div class="links">
+            <a href="https://github.com/ikari-pl">GitHub</a>
+            <a href="https://langtype.insaneduo.com">LangType</a>
+        </div>
+    </footer>
+</body>
+</html>
